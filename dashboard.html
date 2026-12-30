@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE SAIDI | Customer Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">THE <span>SAIDI</span></a>
+    <button id="logoutBtn" class="outline hidden" type="button">Log out</button>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-wrap">
+      <div class="intro">
+        <p class="eyebrow">CUSTOMER PORTAL</p>
+        <h1>Your services.<br><span>All in one place.</span></h1>
+        <p>Register or sign in to explore THE SAIDI services and send us a request.</p>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="login" type="button">Login</button>
+          <button class="tab" data-tab="register" type="button">Create account</button>
+        </div>
+        <form id="loginForm">
+          <label>Email address<input type="email" id="loginEmail" required placeholder="you@example.com"></label>
+          <label>Password<input type="password" id="loginPassword" required minlength="6" placeholder="At least 6 characters"></label>
+          <button class="primary full" type="submit">Login</button>
+        </form>
+        <form id="registerForm" class="hidden">
+          <label>Full name<input id="regName" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Phone number<input id="regPhone" required type="tel" placeholder="07XXXXXXXX"></label>
+          <label>Email address<input id="regEmail" required type="email" placeholder="you@example.com"></label>
+          <label>Password<input id="regPassword" required type="password" minlength="6" placeholder="At least 6 characters"></label>
+          <button class="primary full" type="submit">Create account</button>
+        </form>
+        <p class="notice">Demo preview: account details are stored only in this browser. This is not secure production authentication and does not create a real server account.</p>
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="welcome">
+        <p class="eyebrow">CUSTOMER DASHBOARD</p>
+        <h1>Welcome, <span id="customerName">Customer</span></h1>
+        <p>Explore our services or send a request to our team.</p>
+      </div>
+      <h2>Our services</h2>
+      <div class="services">
+        <article class="service-card"><div class="service-icon">📸</div><h3>Photography</h3><p>Portraits, events and special moments.</p><button class="choose-service" data-service="Photography">Request service</button></article>
+        <article class="service-card"><div class="service-icon">🎥</div><h3>Videography</h3><p>Event coverage and promotional videos.</p><button class="choose-service" data-service="Videography">Request service</button></article>
+        <article class="service-card"><div class="service-icon">📱</div><h3>Digital marketing</h3><p>Promote your business and reach customers.</p><button class="choose-service" data-service="Digital marketing">Request service</button></article>
+        <article class="service-card"><div class="service-icon">🎨</div><h3>Graphic design</h3><p>Creative designs for your brand and business.</p><button class="choose-service" data-service="Graphic design">Request service</button></article>
+      </div>
+
+      <div class="request-layout">
+        <section class="panel">
+          <h2>Request a service</h2>
+          <form id="requestForm">
+            <label>Your name<input id="requestName" required></label>
+            <label>Service<select id="serviceSelect" required><option value="">Choose a service</option><option>Photography</option><option>Videography</option><option>Digital marketing</option><option>Graphic design</option></select></label>
+            <label>Tell us what you need<textarea id="requestDetails" rows="4" required placeholder="Describe your project, preferred date and any details..."></textarea></label>
+            <button class="primary full" type="submit">Send request on WhatsApp</button>
+          </form>
+          <p class="notice">Your request will open WhatsApp for you to review and send. No payment is collected on this page.</p>
+        </section>
+        <section class="panel">
+          <h2>My account</h2>
+          <p><strong>Name:</strong> <span id="profileName"></span></p>
+          <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+          <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+          <div class="callout"><strong>Need help?</strong><p>Contact THE SAIDI on WhatsApp: 0746279916</p><a class="primary link-button" href="https://wa.me/254746279916" target="_blank" rel="noopener">Chat with us</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> THE SAIDI. All rights reserved.</footer>
+  <script src="dashboard.js"></script>
+</body>
+</html>
