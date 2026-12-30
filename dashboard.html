@@ -1,82 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THE SAIDI | Customer Dashboard</title>
-  <link rel="stylesheet" href="dashboard.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Portal | THE SAIDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="dashboard.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">THE <span>SAIDI</span></a>
-    <button id="logoutBtn" class="outline hidden" type="button">Log out</button>
-  </header>
-
-  <main>
-    <section id="authView" class="auth-wrap">
-      <div class="intro">
-        <p class="eyebrow">CUSTOMER PORTAL</p>
-        <h1>Your services.<br><span>All in one place.</span></h1>
-        <p>Register or sign in to explore THE SAIDI services and send us a request.</p>
-      </div>
-      <div class="panel auth-panel">
-        <div class="tabs">
-          <button class="tab active" data-tab="login" type="button">Login</button>
-          <button class="tab" data-tab="register" type="button">Create account</button>
-        </div>
-        <form id="loginForm">
-          <label>Email address<input type="email" id="loginEmail" required placeholder="you@example.com"></label>
-          <label>Password<input type="password" id="loginPassword" required minlength="6" placeholder="At least 6 characters"></label>
-          <button class="primary full" type="submit">Login</button>
-        </form>
-        <form id="registerForm" class="hidden">
-          <label>Full name<input id="regName" required autocomplete="name" placeholder="Your full name"></label>
-          <label>Phone number<input id="regPhone" required type="tel" placeholder="07XXXXXXXX"></label>
-          <label>Email address<input id="regEmail" required type="email" placeholder="you@example.com"></label>
-          <label>Password<input id="regPassword" required type="password" minlength="6" placeholder="At least 6 characters"></label>
-          <button class="primary full" type="submit">Create account</button>
-        </form>
-        <p class="notice">Demo preview: account details are stored only in this browser. This is not secure production authentication and does not create a real server account.</p>
-        <p id="authMessage" class="message" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section id="dashboardView" class="hidden">
-      <div class="welcome">
-        <p class="eyebrow">CUSTOMER DASHBOARD</p>
-        <h1>Welcome, <span id="customerName">Customer</span></h1>
-        <p>Explore our services or send a request to our team.</p>
-      </div>
-      <h2>Our services</h2>
-      <div class="services">
-        <article class="service-card"><div class="service-icon">📸</div><h3>Photography</h3><p>Portraits, events and special moments.</p><button class="choose-service" data-service="Photography">Request service</button></article>
-        <article class="service-card"><div class="service-icon">🎥</div><h3>Videography</h3><p>Event coverage and promotional videos.</p><button class="choose-service" data-service="Videography">Request service</button></article>
-        <article class="service-card"><div class="service-icon">📱</div><h3>Digital marketing</h3><p>Promote your business and reach customers.</p><button class="choose-service" data-service="Digital marketing">Request service</button></article>
-        <article class="service-card"><div class="service-icon">🎨</div><h3>Graphic design</h3><p>Creative designs for your brand and business.</p><button class="choose-service" data-service="Graphic design">Request service</button></article>
-      </div>
-
-      <div class="request-layout">
-        <section class="panel">
-          <h2>Request a service</h2>
-          <form id="requestForm">
-            <label>Your name<input id="requestName" required></label>
-            <label>Service<select id="serviceSelect" required><option value="">Choose a service</option><option>Photography</option><option>Videography</option><option>Digital marketing</option><option>Graphic design</option></select></label>
-            <label>Tell us what you need<textarea id="requestDetails" rows="4" required placeholder="Describe your project, preferred date and any details..."></textarea></label>
-            <button class="primary full" type="submit">Send request on WhatsApp</button>
-          </form>
-          <p class="notice">Your request will open WhatsApp for you to review and send. No payment is collected on this page.</p>
-        </section>
-        <section class="panel">
-          <h2>My account</h2>
-          <p><strong>Name:</strong> <span id="profileName"></span></p>
-          <p><strong>Email:</strong> <span id="profileEmail"></span></p>
-          <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
-          <div class="callout"><strong>Need help?</strong><p>Contact THE SAIDI on WhatsApp: 0746279916</p><a class="primary link-button" href="https://wa.me/254746279916" target="_blank" rel="noopener">Chat with us</a></div>
-        </section>
-      </div>
-    </section>
-  </main>
-  <footer>© <span id="year"></span> THE SAIDI. All rights reserved.</footer>
-  <script src="dashboard.js"></script>
-</body>
-</html>
+<body class="portal-page">
+<header class="site-header"><nav class="nav container">
+<a class="brand" href="index.html"><span class="brand-mark">S</span> THE SAIDI</a>
+<div class="portal-nav"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="https://wa.me/254746279916" target="_blank" rel="noopener">WhatsApp us</a></div>
+</nav></header>
+<main class="portal-main container">
+<section id="authView" class="portal-auth">
+<div class="portal-intro"><p class="eyebrow">THE SAIDI CUSTOMER PORTAL</p><h1>Your services.<br><em>All in one place.</em></h1><p>Sign in or create a customer profile to request services and send payment confirmations.</p><a href="index.html">← Back to THE SAIDI website</a></div>
+<div class="portal-panel">
+<div class="tabs"><button class="tab active" data-tab="login" type="button">Login</button><button class="tab" data-tab="register" type="button">Create account</button></div>
+<form id="loginForm"><label>Email address<input type="email" id="loginEmail" required placeholder="you@example.com"></label><label>Password<input type="password" id="loginPassword" required minlength="6" placeholder="Your password"></label><button class="button button-primary full" type="submit">Login</button></form>
+<form id="registerForm" class="hidden"><label>Full name<input id="regName" required placeholder="Your full name"></label><label>Phone number<input id="regPhone" required type="tel" placeholder="07XXXXXXXX"></label><label>Email address<input id="regEmail" required type="email" placeholder="you@example.com"></label><label>Password<input id="regPassword" required type="password" minlength="6" placeholder="At least 6 characters"></label><button class="button button-primary full" type="submit">Create account</button></form>
+<p class="portal-note">Demo limitation: this GitHub Pages version stores accounts only in this browser. It is not secure production authentication and accounts do not sync between devices. Do not reuse an important password.</p><p id="authMessage" class="portal-message" aria-live="polite"></p>
+</div></section>
+<section id="dashboardView" class="hidden">
+<div class="portal-welcome"><div><p class="eyebrow">CUSTOMER DASHBOARD</p><h1>Welcome, <em id="customerName">Customer</em></h1><p>Choose a service, submit an advert request or confirm a payment.</p></div><button id="logoutBtn" class="button button-dark" type="button">Log out</button></div>
+<h2 class="portal-section-title">Our services</h2>
+<div class="portal-services">
+<article class="portal-service"><span>📸</span><h3>Photography</h3><p>Portraits, events and professional photography.</p><button class="service-pick" data-service="Photography">Request service</button></article>
+<article class="portal-service"><span>▤</span><h3>Printing</h3><p>Personal, school and business printing.</p><button class="service-pick" data-service="Printing">Request service</button></article>
+<article class="portal-service"><span>🎥</span><h3>Videography</h3><p>Events and promotional video production.</p><button class="service-pick" data-service="Videography">Request service</button></article>
+<article class="portal-service"><span>✈</span><h3>Visa applications</h3><p>Application assistance for all countries.</p><button class="service-pick" data-service="Visa applications (all countries)">Request service</button></article>
+<article class="portal-service"><span>▣</span><h3>Passport photos</h3><p>Photo sizes for different countries.</p><button class="service-pick" data-service="Passport photos (country-specific size)">Request service</button></article>
+<article class="portal-service"><span>⌘</span><h3>ICT / IT services</h3><p>Computer, technology and digital support.</p><button class="service-pick" data-service="ICT / IT services">Request service</button></article>
+<article class="portal-service"><span>◎</span><h3>Online marketing</h3><p>Promote your business and reach customers.</p><button class="service-pick" data-service="Online marketing">Request service</button></article>
+</div>
+<div class="portal-columns">
+<section class="portal-panel"><h2>Request a service</h2><form id="requestForm"><label>Your name<input id="requestName" required></label><label>Service<select id="serviceSelect" required><option value="">Choose a service</option><option>Photography</option><option>Printing</option><option>Videography</option><option>Visa applications (all countries)</option><option>Passport photos (country-specific size)</option><option>ICT / IT services</option><option>Online marketing</option></select></label><label>Details<textarea id="requestDetails" rows="4" required placeholder="Tell us what you need, country/photo size, date or other details..."></textarea></label><button class="button button-primary full" type="submit">Send request on WhatsApp</button></form><p class="portal-note">Your request opens WhatsApp for you to review and send.</p></section>
+<section class="portal-panel"><h2>Advertise with THE SAIDI</h2><p class="portal-muted">Submit an advert for review. It will not be published just because this form is submitted. Our team must verify payment first.</p><form id="advertForm"><label>Business / customer name<input id="adName" required></label><label>Advert details<textarea id="adDetails" rows="3" required placeholder="Describe your advert..."></textarea></label><label>Preferred duration<select id="adDuration"><option>To be agreed</option><option>1 week</option><option>2 weeks</option><option>1 month</option></select></label><button class="button button-dark full" type="submit">Submit advert request</button></form></section>
+<section class="portal-panel"><h2>Payment options</h2><p class="portal-muted">We support M-Pesa and Visa/Mastercard arrangements. Contact us first for current M-Pesa instructions or a secure card-payment link.</p><div class="payment-method"><strong>M-Pesa</strong><span>Ask THE SAIDI for payment instructions.</span></div><div class="payment-method"><strong>Visa / Mastercard</strong><span>Ask for a secure card-payment link.</span></div><form id="paymentForm"><h3>Confirm an M-Pesa payment</h3><label>Customer name<input id="payName" required></label><label>M-Pesa transaction code<input id="payCode" required placeholder="e.g. QWE123ABC"></label><label>Amount paid (KES)<input id="payAmount" required type="number" min="1" step="1" placeholder="Amount in KES"></label><button class="button button-primary full" type="submit">Send confirmation on WhatsApp</button></form><p class="portal-note">This sends details for manual checking. It does not verify payments automatically or publish adverts.</p></section>
+<section class="portal-panel"><h2>My account</h2><p><strong>Name:</strong> <span id="profileName"></span></p><p><strong>Email:</strong> <span id="profileEmail"></span></p><p><strong>Phone:</strong> <span id="profilePhone"></span></p><a class="button button-dark" href="https://wa.me/254746279916" target="_blank" rel="noopener">Contact THE SAIDI</a></section>
+</div></section></main>
+<footer class="portal-footer">© <span id="year"></span> THE SAIDI · <a href="index.html">Return to website</a></footer>
+<script src="dashboard.js"></script>
+</body></html>
